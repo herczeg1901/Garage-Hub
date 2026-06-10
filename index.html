@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Garage Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;--surface:#141414;--card:#1a1a1a;
+  --border:rgba(255,255,255,0.07);--red:#d42b2b;
+  --white:#f0f0f0;--chrome:#aaa;--dim:#555;
+  --green:#2aaa55;--amber:#e8a800;--blue:#2a7aaa;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;background:var(--bg);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden;}
+
+/* BG decoration */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%, rgba(212,43,43,0.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+/* HEADER */
+.header{
+  text-align:center;padding:3rem 1.5rem 1.5rem;
+  position:relative;
+}
+.header-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.8rem;letter-spacing:0.2em;
+  color:var(--white);line-height:1;
+}
+.header-logo span{color:var(--red);}
+.header-sub{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;letter-spacing:0.35em;
+  text-transform:uppercase;color:var(--dim);
+  margin-top:0.5rem;
+}
+.header-divider{
+  width:40px;height:2px;background:var(--red);
+  margin:1rem auto 0;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  padding:1.5rem;
+  max-width:500px;
+  margin:0 auto;
+}
+
+/* APP CARDS */
+.app-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  padding:1.8rem 1.2rem 1.5rem;
+  text-decoration:none;
+  display:flex;flex-direction:column;
+  align-items:center;text-align:center;
+  gap:0.75rem;
+  position:relative;overflow:hidden;
+  transition:transform 0.15s, border-color 0.15s;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  cursor:pointer;
+}
+.app-card::before{
+  content:'';position:absolute;
+  top:0;left:0;width:100%;height:3px;
+  transition:opacity 0.2s;
+}
+.app-card.red::before{background:var(--red);}
+.app-card.green::before{background:var(--green);}
+.app-card.amber::before{background:var(--amber);}
+.app-card.blue::before{background:var(--blue);}
+.app-card:active{transform:scale(0.97);}
+.app-card:hover{border-color:rgba(255,255,255,0.15);}
+
+.app-icon{font-size:2.5rem;line-height:1;}
+.app-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;letter-spacing:0.1em;
+  color:var(--white);line-height:1.1;
+}
+.app-desc{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.72rem;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--dim);
+  line-height:1.4;
+}
+.app-arrow{
+  font-size:0.9rem;color:var(--dim);
+  margin-top:0.25rem;
+  transition:transform 0.15s;
+}
+.app-card:hover .app-arrow{transform:translateX(3px);}
+
+/* FOOTER */
+.footer{
+  text-align:center;padding:1.5rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.7rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--dim);
+}
+
+/* INSTALL BANNER */
+.install-banner{
+  display:none;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-left:3px solid var(--red);
+  margin:0 1.5rem 0;
+  padding:0.9rem 1rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.8rem;letter-spacing:0.05em;
+  color:var(--chrome);
+  max-width:500px;margin-left:auto;margin-right:auto;
+}
+.install-banner.show{display:block;}
+.install-banner strong{color:var(--white);}
+
+@media(max-width:360px){
+  .grid{grid-template-columns:1fr;}
+  .header-logo{font-size:2.2rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">GARAGE <span>HUB</span></div>
+  <div class="header-sub">Your Business at a Glance</div>
+  <div class="header-divider"></div>
+</div>
+
+<!-- INSTALL TIP -->
+<div class="install-banner" id="installBanner">
+  <strong>📱 Add to Home Screen</strong> — Tap the Share button then "Add to Home Screen" to use this as an app
+</div>
+
+<!-- APP GRID -->
+<div class="grid">
+
+  <a class="app-card red" href="https://herczeg1901.github.io/Garage-Manager/" target="_self">
+    <div class="app-icon">📊</div>
+    <div class="app-name">Business Manager</div>
+    <div class="app-desc">Bookings, invoices, supplies & P&L</div>
+    <div class="app-arrow">→</div>
+  </a>
+
+  <a class="app-card green" href="https://herczeg1901.github.io/Service-Report/" target="_self">
+    <div class="app-icon">🩺</div>
+    <div class="app-name">Service Report</div>
+    <div class="app-desc">Health check & job sheet</div>
+    <div class="app-arrow">→</div>
+  </a>
+
+  <a class="app-card amber" href="https://herczeg1901.github.io/Service-Report-Tracker/" target="_self">
+    <div class="app-icon">🔧</div>
+    <div class="app-name">Report Tracker</div>
+    <div class="app-desc">Monthly service history</div>
+    <div class="app-arrow">→</div>
+  </a>
+
+  <a class="app-card blue" href="https://herczeg1901.github.io/index.html/" target="_self">
+    <div class="app-icon">🌐</div>
+    <div class="app-name">Our Website</div>
+    <div class="app-desc">Customer landing page</div>
+    <div class="app-arrow">→</div>
+  </a>
+
+</div>
+
+<div class="footer">All systems ready · Tap any app to open</div>
+
+<script>
+  // Show install banner on mobile if not already installed
+  const isInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+  const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if(isMobile && !isInstalled) {
+    document.getElementById('installBanner').classList.add('show');
+  }
+</script>
+</body>
+</html>
