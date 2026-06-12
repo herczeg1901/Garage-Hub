@@ -15,14 +15,12 @@
 *{box-sizing:border-box;margin:0;padding:0;}
 html,body{height:100%;background:var(--bg);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden;}
 
-/* BG decoration */
 body::before{
   content:'';position:fixed;inset:0;
   background:radial-gradient(ellipse 70% 50% at 50% 0%, rgba(212,43,43,0.08) 0%, transparent 70%);
   pointer-events:none;
 }
 
-/* HEADER */
 .header{
   text-align:center;padding:3rem 1.5rem 1.5rem;
   position:relative;
@@ -44,7 +42,6 @@ body::before{
   margin:1rem auto 0;
 }
 
-/* GRID */
 .grid{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -54,7 +51,6 @@ body::before{
   margin:0 auto;
 }
 
-/* APP CARDS */
 .app-card{
   background:var(--card);
   border:1px solid var(--border);
@@ -78,6 +74,7 @@ body::before{
 .app-card.green::before{background:var(--green);}
 .app-card.amber::before{background:var(--amber);}
 .app-card.blue::before{background:var(--blue);}
+.app-card.purple::before{background:#7c5cbf;}
 .app-card:active{transform:scale(0.97);}
 .app-card:hover{border-color:rgba(255,255,255,0.15);}
 
@@ -100,7 +97,16 @@ body::before{
 }
 .app-card:hover .app-arrow{transform:translateX(3px);}
 
-/* FOOTER */
+/* Version tag */
+.app-badge{
+  position:absolute;top:0.4rem;right:0.5rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;
+  background:rgba(212,43,43,0.2);color:var(--red);
+  padding:0.1rem 0.4rem;border-radius:2px;
+  border:1px solid rgba(212,43,43,0.3);
+}
+
 .footer{
   text-align:center;padding:1.5rem;
   font-family:'Barlow Condensed',sans-serif;
@@ -108,13 +114,12 @@ body::before{
   text-transform:uppercase;color:var(--dim);
 }
 
-/* INSTALL BANNER */
 .install-banner{
   display:none;
   background:var(--surface);
   border:1px solid var(--border);
   border-left:3px solid var(--red);
-  margin:0 1.5rem 0;
+  margin:0 1.5rem 1rem;
   padding:0.9rem 1rem;
   font-family:'Barlow Condensed',sans-serif;
   font-size:0.8rem;letter-spacing:0.05em;
@@ -123,6 +128,22 @@ body::before{
 }
 .install-banner.show{display:block;}
 .install-banner strong{color:var(--white);}
+
+/* Status indicator */
+.status-bar{
+  max-width:500px;margin:0 auto;
+  padding:0 1.5rem 0.5rem;
+  display:flex;align-items:center;gap:0.5rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--dim);
+}
+.status-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--green);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
 
 @media(max-width:360px){
   .grid{grid-template-columns:1fr;}
@@ -134,19 +155,26 @@ body::before{
 
 <div class="header">
   <div class="header-logo">GARAGE <span>HUB</span></div>
-  <div class="header-sub">Your Business at a Glance</div>
+  <div class="header-sub">Your Business Tools</div>
   <div class="header-divider"></div>
 </div>
 
 <!-- INSTALL TIP -->
 <div class="install-banner" id="installBanner">
-  <strong>📱 Add to Home Screen</strong> — Tap the Share button then "Add to Home Screen" to use this as an app
+  <strong>📱 Add to Home Screen</strong> — Tap the Share button then "Add to Home Screen" to use this as an app. You won't need to re-add it after updates.
+</div>
+
+<!-- STATUS -->
+<div class="status-bar">
+  <div class="status-dot"></div>
+  All systems ready
 </div>
 
 <!-- APP GRID -->
 <div class="grid">
 
   <a class="app-card red" href="https://herczeg1901.github.io/Garage-Manager/" target="_self">
+    <div class="app-badge">Updated</div>
     <div class="app-icon">📊</div>
     <div class="app-name">Business Manager</div>
     <div class="app-desc">Bookings, invoices, supplies & P&L</div>
@@ -154,32 +182,41 @@ body::before{
   </a>
 
   <a class="app-card green" href="https://herczeg1901.github.io/Service-Report/" target="_self">
+    <div class="app-badge">Updated</div>
     <div class="app-icon">🩺</div>
     <div class="app-name">Service Report</div>
-    <div class="app-desc">Health check & job sheet</div>
+    <div class="app-desc">Health check, job sheet & invoice</div>
     <div class="app-arrow">→</div>
   </a>
 
   <a class="app-card amber" href="https://herczeg1901.github.io/Service-Report-Tracker/" target="_self">
+    <div class="app-badge">Updated</div>
     <div class="app-icon">🔧</div>
     <div class="app-name">Report Tracker</div>
-    <div class="app-desc">Monthly service history</div>
+    <div class="app-desc">Full service history & records</div>
     <div class="app-arrow">→</div>
   </a>
 
-  <a class="app-card blue" href="https://herczeg1901.github.io/index.html/" target="_self">
+  <a class="app-card blue" href="https://herczeg1901.github.io/Invoice/" target="_self">
+    <div class="app-badge">Updated</div>
+    <div class="app-icon">🧾</div>
+    <div class="app-name">Invoice</div>
+    <div class="app-desc">Create, print & email invoices</div>
+    <div class="app-arrow">→</div>
+  </a>
+
+  <a class="app-card purple" href="https://herczeg1901.github.io/index.html/" target="_self" style="grid-column:1/-1;">
     <div class="app-icon">🌐</div>
     <div class="app-name">Our Website</div>
-    <div class="app-desc">Customer landing page</div>
+    <div class="app-desc">Customer-facing landing page</div>
     <div class="app-arrow">→</div>
   </a>
 
 </div>
 
-<div class="footer">All systems ready · Tap any app to open</div>
+<div class="footer">v1.1 · Tap any app to open &nbsp;·&nbsp; Updates apply automatically</div>
 
 <script>
-  // Show install banner on mobile if not already installed
   const isInstalled = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
   const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
   if(isMobile && !isInstalled) {
