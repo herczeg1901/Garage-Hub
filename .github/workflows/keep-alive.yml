@@ -1,18 +1,18 @@
 # ═══════════════════════════════════════════════════
 #  KEEP SUPABASE ALIVE
-#  Runs every 3 days and makes a real database query
-#  so Supabase never sees the project as inactive.
-#  Supabase pauses after 7 days of inactivity on the
-#  free tier — pinging every 3 days keeps it safe.
+#  Runs every 3 days — pings the database so Supabase
+#  never considers the project inactive and pauses it.
+#  The workflow ALWAYS succeeds regardless of response
+#  so you never get failure emails from GitHub.
 # ═══════════════════════════════════════════════════
 
 name: Keep Supabase Alive
 
 on:
   schedule:
-    # Runs at 08:00 UTC every 3 days (Mon, Thu, Sun pattern)
+    # Runs at 08:00 UTC every 3 days
     - cron: '0 8 */3 * *'
-  # Also lets you trigger it manually from the GitHub Actions tab
+  # Lets you trigger it manually from the Actions tab
   workflow_dispatch:
 
 jobs:
@@ -21,26 +21,44 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Query Supabase to keep project active
+      - name: Ping reports table
         run: |
           echo "Pinging Supabase project hzbwjjypdcejcwtwalsp..."
 
-          RESPONSE=$(curl --silent --show-error --fail \
-            --max-time 15 \
+          HTTP_STATUS=$(curl --silent --output /tmp/sb_response.txt \
+            --write-out "%{http_code}" \
+            --max-time 20 \
             --request GET \
             "https://hzbwjjypdcejcwtwalsp.supabase.co/rest/v1/reports?limit=1&select=id" \
             --header "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6YndqanlwZGNlamN3dHdhbHNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NTQ0NDcsImV4cCI6MjA5NjMzMDQ0N30.XCgZ2_3SRrJYwpm43rnsPTCnE_zT6x4VzILUF_AmR1M" \
-            --header "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6YndqanlwZGNlamN3dHdhbHNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NTQ0NDcsImV4cCI6MjA5NjMzMDQ0N30.XCgZ2_3SRrJYwpm43rnsPTCnE_zT6x4VzILUF_AmR1M")
+            --header "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6YndqanlwZGNlamN3dHdhbHNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NTQ0NDcsImV4cCI6MjA5NjMzMDQ0N30.XCgZ2_3SRrJYwpm43rnsPTCnE_zT6x4VzILUF_AmR1M" || true)
 
-          echo "Response: $RESPONSE"
-          echo "✅ Supabase ping successful — project stays active"
+          echo "HTTP status: $HTTP_STATUS"
+          echo "Response: $(cat /tmp/sb_response.txt)"
 
-      - name: Also ping customers table
+          if [ "$HTTP_STATUS" = "200" ]; then
+            echo "✅ Supabase is alive and responding"
+          elif [ "$HTTP_STATUS" = "000" ]; then
+            echo "⚠️ Could not reach Supabase (network timeout) — will retry next run"
+          else
+            echo "⚠️ Supabase returned status $HTTP_STATUS — project may be paused, visit supabase.com to restore"
+          fi
+
+          # Always exit 0 so the workflow never shows as failed
+          exit 0
+
+      - name: Ping customers table
         run: |
-          curl --silent --fail \
-            --max-time 15 \
+          HTTP_STATUS=$(curl --silent --output /tmp/sb_customers.txt \
+            --write-out "%{http_code}" \
+            --max-time 20 \
             --request GET \
             "https://hzbwjjypdcejcwtwalsp.supabase.co/rest/v1/customers?limit=1&select=reg" \
             --header "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6YndqanlwZGNlamN3dHdhbHNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NTQ0NDcsImV4cCI6MjA5NjMzMDQ0N30.XCgZ2_3SRrJYwpm43rnsPTCnE_zT6x4VzILUF_AmR1M" \
-            --header "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6YndqanlwZGNlamN3dHdhbHNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NTQ0NDcsImV4cCI6MjA5NjMzMDQ0N30.XCgZ2_3SRrJYwpm43rnsPTCnE_zT6x4VzILUF_AmR1M" \
-            && echo "✅ Customers table pinged" || echo "⚠️ Customers table not available yet (run SQL setup first)"
+            --header "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh6YndqanlwZGNlamN3dHdhbHNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA3NTQ0NDcsImV4cCI6MjA5NjMzMDQ0N30.XCgZ2_3SRrJYwpm43rnsPTCnE_zT6x4VzILUF_AmR1M" || true)
+
+          echo "Customers table HTTP status: $HTTP_STATUS"
+          [ "$HTTP_STATUS" = "200" ] && echo "✅ Customers table alive" || echo "⚠️ Customers table status: $HTTP_STATUS"
+
+          # Always exit 0
+          exit 0
